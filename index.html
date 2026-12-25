@@ -60,10 +60,11 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #tools button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 #tools button svg{width:20px;height:20px;display:block}
 #fps{font-size:9px;font-weight:900;line-height:1;letter-spacing:.3px;font-variant-numeric:tabular-nums;color:#4ade80;background:rgba(18,15,13,.84);border:1px solid rgba(252,245,229,.22);border-radius:6px;padding:2px 5px;min-width:42px;text-align:center;text-shadow:0 1px 0 #000}
-#banner{position:absolute;left:0;right:0;top:25%;text-align:center;font-weight:900;font-size:clamp(42px,14vw,86px);-webkit-text-stroke:8px var(--line);paint-order:stroke fill;color:var(--gold);padding:0 12px;pointer-events:none;transform-origin:center}
-#banner.pop{animation:bannerPop .42s cubic-bezier(.18,1.5,.35,1) forwards}
-#banner.go{color:#4ade80;font-size:clamp(48px,16vw,96px)}
-@keyframes bannerPop{0%{transform:scale(.45);opacity:.2}60%{transform:scale(1.14);opacity:1}100%{transform:scale(1);opacity:1}}
+#banner{position:absolute;left:0;right:0;top:21%;text-align:center;font-weight:900;font-size:clamp(34px,9vw,68px);background:transparent!important;border:none!important;box-shadow:none!important;color:var(--gold);padding:0 12px;pointer-events:none;transform-origin:center;text-shadow:0 5px 14px rgba(0,0,0,.78),0 2px 0 #120f0d;letter-spacing:.5px}
+#banner.pop{animation:bannerPop .36s cubic-bezier(.18,1.4,.35,1) forwards}
+#banner.go{color:#4ade80;font-size:clamp(40px,11vw,78px)}
+#banner.spec{top:16%;font-size:clamp(20px,4.2vw,32px);color:#fef08a;text-shadow:0 3px 10px rgba(0,0,0,.85),0 1px 0 #120f0d;letter-spacing:.8px;background:none!important;border:none!important;box-shadow:none!important}
+@keyframes bannerPop{0%{transform:scale(.62);opacity:0}65%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
 #clinch{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(320px,80%);text-align:center;font-weight:900;text-shadow:0 2px 0 var(--line)}
 #clinch .meter{height:22px;border:3px solid var(--line);border-radius:12px;background:var(--red);overflow:hidden;margin-top:6px}
 #clinch .meter u{display:block;height:100%;background:var(--green)}
@@ -97,12 +98,13 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btnIco{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btnIco svg{width:17px;height:17px;flex:none}
 #fxLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
-.popText{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.5);font-weight:900;font-size:20px;line-height:1;white-space:nowrap;color:#fef08a;-webkit-text-stroke:4px #120f0d;paint-order:stroke fill;text-shadow:0 3px 0 #120f0d;will-change:transform,opacity;animation:popFloat .78s cubic-bezier(.16,1.25,.35,1) forwards}
-.popText.big{font-size:28px;color:#fb923c}
-.popText.parry{font-size:23px;color:#38bdf8}
-.popText.dmg{font-size:17px;color:#fcf5e5}
-@keyframes popFloat{0%{opacity:0;transform:translate(-50%,-40%) scale(.45)}18%{opacity:1;transform:translate(-50%,-65%) scale(1.22)}35%{opacity:1;transform:translate(-50%,-80%) scale(1)}100%{opacity:0;transform:translate(-50%,-155%) scale(.88)}}
-#comboHud{position:absolute;left:max(14px,env(safe-area-inset-left));top:22%;font-weight:900;font-size:clamp(20px,5vw,30px);color:#fde047;-webkit-text-stroke:5px #120f0d;paint-order:stroke fill;text-shadow:0 4px 0 #120f0d;pointer-events:none;transform-origin:left center;transition:opacity .2s,transform .15s}
+.popText{position:absolute;left:0;top:0;opacity:0;transform:translate(-9999px,-9999px);font-weight:900;font-size:18px;line-height:1;white-space:nowrap;color:#fef08a;background:none!important;border:none!important;text-shadow:0 2px 6px rgba(0,0,0,.9),0 1px 0 #120f0d;will-change:transform,opacity;pointer-events:none}
+.popText.big{font-size:22px;color:#fb923c}
+.popText.parry{font-size:20px;color:#38bdf8}
+.popText.dmg{font-size:16px;color:#fcf5e5}
+.popText.run{animation:popFloat .7s cubic-bezier(.16,1.25,.35,1) forwards}
+@keyframes popFloat{0%{opacity:0;margin-top:6px}16%{opacity:1;margin-top:-12px}80%{opacity:1;margin-top:-36px}100%{opacity:0;margin-top:-52px}}
+#comboHud{position:absolute;left:max(14px,env(safe-area-inset-left));top:20%;font-weight:900;font-size:clamp(18px,3.8vw,26px);color:#fde047;background:none;border:none;text-shadow:0 3px 8px rgba(0,0,0,.85),0 1px 0 #120f0d;pointer-events:none;transform-origin:left center;transition:opacity .2s,transform .15s}
 #comboHud.hide{opacity:0;transform:scale(.6)}
 
 .modal{position:absolute;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -130,15 +132,62 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 }
 #start{position:sticky;bottom:0;flex:none}
 @media (prefers-reduced-motion:reduce){#bSpec.ready{animation:none}}
+
+.modeRow{display:flex;gap:6px}
+.modeRow button{flex:1;border-radius:12px;padding:8px 6px;font-size:12px;font-weight:900;touch-action:manipulation}
+.modeRow button.on{background:var(--blue);color:#082f49}
+.pSlots{display:flex;gap:6px}
+.pSlots button{flex:1;border-radius:10px;padding:6px 4px;font-size:11px;font-weight:900;touch-action:manipulation}
+.pSlots button.p1.on{background:#38bdf8;color:#082f49}
+.pSlots button.p2.on{background:#f87171;color:#450a0a}
+.card.on2{background:#f87171;color:#450a0a}
+.card.onBoth{background:linear-gradient(135deg,#38bdf8 50%,#f87171 50%);color:#120f0d}
+
+/* 2-Player Smartboard Split Controls */
+#twoPad{position:absolute;inset:0;pointer-events:none}
+.pSide{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+#p1Side{left:max(12px,env(safe-area-inset-left));flex-direction:row}
+#p2Side{right:max(12px,env(safe-area-inset-right));flex-direction:row-reverse}
+.miniStick{position:relative;width:104px;height:104px;border-radius:50%;background:rgba(0,0,0,.42);border:3px solid rgba(252,245,229,.45);pointer-events:auto;touch-action:none;flex:none}
+#p1Stick{border-color:rgba(56,189,248,.75)}
+#p2Stick{border-color:rgba(248,113,113,.75)}
+.miniKnob{position:absolute;left:28px;top:28px;width:42px;height:42px;border-radius:50%;background:var(--cream);border:3px solid var(--line);pointer-events:none}
+#p1Knob{background:#bae6fd}
+#p2Knob{background:#fecaca}
+.miniGrid{display:grid;grid-template-columns:repeat(2,56px);grid-template-rows:repeat(2,56px);gap:8px;pointer-events:none}
+.miniGrid button{position:relative;width:56px;height:56px;border-radius:50%;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;padding:0;pointer-events:auto;touch-action:none;box-shadow:0 4px 0 var(--line),inset 0 2px 0 rgba(255,255,255,.32);transition:transform .06s,filter .1s}
+.miniGrid button svg.ico{width:27px;height:27px;pointer-events:none;filter:drop-shadow(0 1.5px 0 rgba(18,15,13,.6))}
+.miniGrid button.press{transform:translateY(3px) scale(.94);box-shadow:0 1px 0 var(--line);filter:brightness(1.2)}
+.mHit{background:radial-gradient(circle at 32% 28%,#f87171,#dc2626 65%,#991b1b)}
+.mGrab{background:radial-gradient(circle at 32% 28%,#fde047,#f59e0b 65%,#b45309)}
+.mGuard{background:radial-gradient(circle at 32% 28%,#60a5fa,#2563eb 65%,#1e3a8a)}
+.mSpec{background:radial-gradient(circle at 32% 28%,#4b433a,#29231d 75%);opacity:.9}
+.mSpec .ring{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg);pointer-events:none}
+.mSpec .ring circle{fill:none;stroke-width:5}
+.mSpec .ring .trk{stroke:rgba(0,0,0,.4)}
+.mSpec .ring .val{stroke:#facc15;stroke-linecap:round}
+.mSpec.ready{opacity:1;background:radial-gradient(circle at 32% 28%,#fef08a,#f97316 65%,#c2410c);animation:specPulse .65s infinite alternate}
+.pBadge{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;padding:1px 7px;border-radius:99px;white-space:nowrap;border:1.5px solid var(--line);pointer-events:none}
+#p1Side .pBadge{background:#38bdf8;color:#082f49}
+#p2Side .pBadge{background:#f87171;color:#450a0a}
+@media (max-width:520px){
+ .miniStick{width:82px;height:82px}.miniKnob{left:22px;top:22px;width:32px;height:32px}
+ .miniGrid{grid-template-columns:repeat(2,44px);grid-template-rows:repeat(2,44px);gap:6px}
+ .miniGrid button{width:44px;height:44px}.miniGrid button svg.ico{width:21px;height:21px}
+ .pSide{gap:6px}
+}
+
 </style>
 </head>
 <body>
 <div id="game"></div>
 <div id="menu">
-  <div id="title"><img id="logoImg" src="Logo.png" alt="Köy Güreşi" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')"><h1 id="logoFallback" class="hide">KÖY <span>GÜREŞİ</span></h1></div>
+  <div id="title"><img id="logoImg" src="logo.png" alt="Köy Güreşi" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')"><h1 id="logoFallback" class="hide">KÖY <span>GÜREŞİ</span></h1></div>
   <div id="sheet">
     <div id="cards"></div>
     <div id="info"></div>
+    <div class="modeRow" id="modes" aria-label="Oyun Modu"><button data-m="1" class="on">1 Kişi</button><button data-m="2">2 Kişi (Yan Yana)</button></div>
+    <div class="pSlots hide" id="pSlots"><button class="p1 on" id="slotP1">Oyuncu 1 (Sol)</button><button class="p2" id="slotP2">Oyuncu 2 (Sağ)</button></div>
     <div class="row" id="diffs" aria-label="Zorluk"><button data-d="0">Kolay</button><button data-d="1" class="on">Orta</button><button data-d="2">Zor</button></div>
     <div class="row"><button id="rival">Rakip: Rastgele</button><button id="howBtn">Nasıl oynanır?</button></div>
     <button class="big" id="start">GÜREŞE BAŞLA</button>
@@ -173,6 +222,26 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <button id="bGrab" aria-label="Yakala"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M7 10.5L3.5 12 7 13.5v-3zm10 0l3.5 1.5L17 13.5v-3z" fill="#120f0d"/><path d="M5.5 12h13" stroke="#120f0d" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.2" cy="12" r="3.4" fill="#fef3c7" stroke="#120f0d" stroke-width="2"/><circle cx="15.8" cy="12" r="3.4" fill="#fef3c7" stroke="#120f0d" stroke-width="2"/><path d="M12 6.4v11.2" stroke="#120f0d" stroke-width="2" stroke-linecap="round"/><path d="M9.6 5.6L12 3.2l2.4 2.4M9.6 18.4L12 20.8l2.4-2.4" stroke="#120f0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button id="bHit" aria-label="Vur"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 1.8l2.5 5.4 5.9-1.1-2.8 5.2 4.2 4.1-5.8.7-.6 5.9-3.9-4.5-5.6 2.1 2-5.6L3.4 9.4l5.8.2L12 1.8z" fill="#fef08a" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.8l1.4 3 3.2-.5-1.5 2.8 2.2 2.2-3.2.4-.3 3.2-2.1-2.4-3 1.1 1-3-2.5-2.5 3.2.1L12 6.8z" fill="#f97316"/></svg></button>
   </div>
+  <div id="twoPad" class="hide">
+    <div class="pSide" id="p1Side">
+      <div class="miniStick" id="p1Stick"><span class="pBadge">O1</span><div class="miniKnob" id="p1Knob"></div></div>
+      <div class="miniGrid">
+        <button class="mSpec" id="p1Spec" aria-label="O1 Özel"><svg class="ring" viewBox="0 0 62 62"><circle class="trk" cx="31" cy="31" r="28"/><circle class="val" id="p1Arc" cx="31" cy="31" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M13.6 2L4.8 13.4h6.3L10.4 22l8.8-11.4h-6.3L13.6 2z" fill="#fef08a" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M13 6.5l-4.6 5.8h4l-.4 5.2 4.6-5.8h-4l.4-5.2z" fill="#f59e0b" opacity=".55"/></svg></button>
+        <button class="mGuard" id="p1Guard" aria-label="O1 Savun"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 2.4L4.2 5.6v5.7c0 5.1 3.3 8.9 7.8 10.3 4.5-1.4 7.8-5.2 7.8-10.3V5.6L12 2.4z" fill="#eff6ff" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 4.6v14.6c3.3-1.2 5.6-4.1 5.6-8V6.9L12 4.6z" fill="#93c5fd"/><path d="M12 4.6L6.4 6.9v4.3c0 3.9 2.3 6.8 5.6 8V4.6z" fill="#dbeafe"/><path d="M9 8.2l1.6-.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="mGrab" id="p1Grab" aria-label="O1 Yakala"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M7 10.5L3.5 12 7 13.5v-3zm10 0l3.5 1.5L17 13.5v-3z" fill="#120f0d"/><path d="M5.5 12h13" stroke="#120f0d" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.2" cy="12" r="3.4" fill="#fef3c7" stroke="#120f0d" stroke-width="2"/><circle cx="15.8" cy="12" r="3.4" fill="#fef3c7" stroke="#120f0d" stroke-width="2"/><path d="M12 6.4v11.2" stroke="#120f0d" stroke-width="2" stroke-linecap="round"/><path d="M9.6 5.6L12 3.2l2.4 2.4M9.6 18.4L12 20.8l2.4-2.4" stroke="#120f0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="mHit" id="p1Hit" aria-label="O1 Vur"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 1.8l2.5 5.4 5.9-1.1-2.8 5.2 4.2 4.1-5.8.7-.6 5.9-3.9-4.5-5.6 2.1 2-5.6L3.4 9.4l5.8.2L12 1.8z" fill="#fef08a" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.8l1.4 3 3.2-.5-1.5 2.8 2.2 2.2-3.2.4-.3 3.2-2.1-2.4-3 1.1 1-3-2.5-2.5 3.2.1L12 6.8z" fill="#f97316"/></svg></button>
+      </div>
+    </div>
+    <div class="pSide" id="p2Side">
+      <div class="miniStick" id="p2Stick"><span class="pBadge">O2</span><div class="miniKnob" id="p2Knob"></div></div>
+      <div class="miniGrid">
+        <button class="mGuard" id="p2Guard" aria-label="O2 Savun"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 2.4L4.2 5.6v5.7c0 5.1 3.3 8.9 7.8 10.3 4.5-1.4 7.8-5.2 7.8-10.3V5.6L12 2.4z" fill="#eff6ff" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 4.6v14.6c3.3-1.2 5.6-4.1 5.6-8V6.9L12 4.6z" fill="#93c5fd"/><path d="M12 4.6L6.4 6.9v4.3c0 3.9 2.3 6.8 5.6 8V4.6z" fill="#dbeafe"/><path d="M9 8.2l1.6-.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <button class="mSpec" id="p2Spec" aria-label="O2 Özel"><svg class="ring" viewBox="0 0 62 62"><circle class="trk" cx="31" cy="31" r="28"/><circle class="val" id="p2Arc" cx="31" cy="31" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M13.6 2L4.8 13.4h6.3L10.4 22l8.8-11.4h-6.3L13.6 2z" fill="#fef08a" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M13 6.5l-4.6 5.8h4l-.4 5.2 4.6-5.8h-4l.4-5.2z" fill="#f59e0b" opacity=".55"/></svg></button>
+        <button class="mHit" id="p2Hit" aria-label="O2 Vur"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 1.8l2.5 5.4 5.9-1.1-2.8 5.2 4.2 4.1-5.8.7-.6 5.9-3.9-4.5-5.6 2.1 2-5.6L3.4 9.4l5.8.2L12 1.8z" fill="#fef08a" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.8l1.4 3 3.2-.5-1.5 2.8 2.2 2.2-3.2.4-.3 3.2-2.1-2.4-3 1.1 1-3-2.5-2.5 3.2.1L12 6.8z" fill="#f97316"/></svg></button>
+        <button class="mGrab" id="p2Grab" aria-label="O2 Yakala"><svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M7 10.5L3.5 12 7 13.5v-3zm10 0l3.5 1.5L17 13.5v-3z" fill="#120f0d"/><path d="M5.5 12h13" stroke="#120f0d" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.2" cy="12" r="3.4" fill="#fef3c7" stroke="#120f0d" stroke-width="2"/><circle cx="15.8" cy="12" r="3.4" fill="#fef3c7" stroke="#120f0d" stroke-width="2"/><path d="M12 6.4v11.2" stroke="#120f0d" stroke-width="2" stroke-linecap="round"/><path d="M9.6 5.6L12 3.2l2.4 2.4M9.6 18.4L12 20.8l2.4-2.4" stroke="#120f0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
 </div>
 <div id="pause" class="modal hide"><div><h2>Mola</h2><p>Güreş durdu.</p><button class="big" id="resume">DEVAM ET</button><button class="ghost" id="quit">Karakter seçimine dön</button></div></div>
 <div id="result" class="modal hide"><div><h2 id="resTitle"></h2><p id="resText"></p><button class="big" id="again">RÖVANŞ</button><button class="ghost" id="back">Karakter seç</button></div></div>
@@ -183,7 +252,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     <div class="howRow"><div class="howIco" style="background:#2563eb"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.4L4.2 5.6v5.7c0 5.1 3.3 8.9 7.8 10.3 4.5-1.4 7.8-5.2 7.8-10.3V5.6L12 2.4z" fill="#eff6ff" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 4.6v14.6c3.3-1.2 5.6-4.1 5.6-8V6.9L12 4.6z" fill="#93c5fd"/><path d="M12 4.6L6.4 6.9v4.3c0 3.9 2.3 6.8 5.6 8V4.6z" fill="#dbeafe"/><path d="M9 8.2l1.6-.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg></div><span><b>Savun (L):</b> Tam zamanında basarsan Usta Blok yapar!</span></div>
     <div class="howRow"><div class="howIco" style="background:linear-gradient(135deg,#fde047,#f97316)"><svg viewBox="0 0 24 24" fill="none"><path d="M13.6 2L4.8 13.4h6.3L10.4 22l8.8-11.4h-6.3L13.6 2z" fill="#fef08a" stroke="#120f0d" stroke-width="1.9" stroke-linejoin="round"/><path d="M13 6.5l-4.6 5.8h4l-.4 5.2 4.6-5.8h-4l.4-5.2z" fill="#f59e0b" opacity=".55"/></svg></div><span><b>Özel (Boşluk):</b> Altın çember dolunca süper güç açılır.</span></div>
   </div>
-  <p>Kapışmada hızlı basan rakibini savurur. 2 raunt alan kazanır.<br>Hareket: WASD / Oklar · Mola: P</p>
+  <p>Kapışmada hızlı basan rakibini savurur. 2 raunt alan kazanır.<br><b>1 Kişi:</b> WASD/Oklar · J/K/L · Boşluk<br><b>2 Kişi:</b> O1: WASD + F/G/H + E · O2: Oklar + J/K/L + Enter (veya ekrandan dokunarak!)</p>
   <button class="big" id="howClose">TAMAM</button></div></div>
 <div id="err" class="hide">3D kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -411,7 +480,12 @@ const scene = new THREE.Scene();
 
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const _getSafeDpr = () => {
+  const raw = window.devicePixelRatio || 1;
+  const px = window.innerWidth * window.innerHeight;
+  return px > 2200000 ? Math.min(raw, 1.15) : Math.min(raw, 1.5);
+};
+renderer.setPixelRatio(_getSafeDpr());
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 $("game").appendChild(renderer.domElement);
@@ -1026,10 +1100,15 @@ function makeActor(def) {
   root.scale.setScalar(def.scale);
   if (rig.prop) rig.prop.visible = false;
   const shadow = createContactShadow(1.9, 1.9, 0.03);
-  scene.add(root); scene.add(shadow);
-  return { rig, root, flip, shadow };
+  const tagRing = new THREE.Mesh(
+    new THREE.RingGeometry(def.radius * 0.88, def.radius * 1.04, 24).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide })
+  );
+  tagRing.visible = false; tagRing.position.y = 0.04; tagRing.renderOrder = 1;
+  scene.add(root); scene.add(shadow); scene.add(tagRing);
+  return { rig, root, flip, shadow, tagRing };
 }
-function removeActor(a) { if (a) { scene.remove(a.root); scene.remove(a.shadow); } }
+function removeActor(a) { if (a) { scene.remove(a.root); scene.remove(a.shadow); if (a.tagRing) scene.remove(a.tagRing); } }
 
 /* Seçim kartları için gerçek modelden portre */
 const portraits = (function () {
@@ -1119,7 +1198,7 @@ const cat = (function () {
 /* ---------- Ses (tamamen sentez, dosya yok) ---------- */
 const audio = (function () {
   let ac = null, master = null, muted = false, beat = 0, next = 0, noiseBuf = null;
-  let temaReady = false, temaFailed = false, haydaFailed = false;
+  let temaReady = false, temaFailed = false, haydaFailed = false, haydaBuf = null, haydaLoading = false, haydaPrimed = false;
   const tema = new Audio("tema.mp3");
   tema.loop = true; tema.volume = 0.28; tema.preload = "auto";
   tema.addEventListener("canplaythrough", () => { temaReady = true; });
@@ -1127,6 +1206,18 @@ const audio = (function () {
   const haydaSnd = new Audio("hayda.mp3");
   haydaSnd.volume = 0.95; haydaSnd.preload = "auto";
   haydaSnd.addEventListener("error", () => { haydaFailed = true; });
+
+  function preloadHaydaBuffer() {
+    if (!ac || haydaBuf || haydaLoading || haydaFailed) return;
+    haydaLoading = true;
+    try {
+      fetch("hayda.mp3")
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then((ab) => ac.decodeAudioData(ab))
+        .then((buf) => { haydaBuf = buf; })
+        .catch(() => {});
+    } catch (_) {}
+  }
 
   function syncTema(shouldPlay) {
     if (temaFailed) return;
@@ -1149,6 +1240,15 @@ const audio = (function () {
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (ac && ac.state === "suspended") ac.resume();
+    preloadHaydaBuffer();
+    if (!haydaPrimed && !haydaFailed) {
+      haydaPrimed = true;
+      try {
+        haydaSnd.muted = true;
+        const hp = haydaSnd.play();
+        if (hp && hp.then) hp.then(() => { haydaSnd.pause(); haydaSnd.currentTime = 0; haydaSnd.muted = false; }).catch(() => { haydaSnd.muted = false; });
+      } catch (_) { haydaSnd.muted = false; }
+    }
     if (!temaFailed && !muted) {
       const p = tema.play();
       if (p && p.catch) p.catch(() => {});
@@ -1179,8 +1279,16 @@ const audio = (function () {
     count(f) { tone(f, f * 0.94, 0.14, 0.28, "triangle"); },
     hayda() {
       if (muted) return;
+      // Zero-latency Web Audio buffer playback!
+      if (ac && haydaBuf) {
+        const s = ac.createBufferSource(), g = ac.createGain();
+        s.buffer = haydaBuf; g.gain.value = 1.05;
+        s.connect(g); g.connect(master); s.start(ac.currentTime);
+        return;
+      }
       if (!haydaFailed) {
         try {
+          haydaSnd.muted = false;
           haydaSnd.currentTime = 0;
           const p = haydaSnd.play();
           if (p && p.catch) p.catch(() => {
@@ -1213,10 +1321,12 @@ const DIFF = [
   { react: 0.32, block: 0.38, aggr: 0.74, push: 0.32 },
   { react: 0.22, block: 0.52, aggr: 0.85, push: 0.4 }
 ];
-const G = { mode: "menu", pick: 0, rival: -1, diff: 1, f: [], timer: 60, round: 1, wins: [0, 0], phase: "", phaseT: 0, cdStep: -1, clinch: null, don: null, shake: 0, hitstop: 0, t: 0 };
+const G = { mode: "menu", players: 1, editSlot: 0, pick: 0, pick2: 1, rival: -1, diff: 1, f: [], timer: 60, round: 1, wins: [0, 0], phase: "", phaseT: 0, cdStep: -1, clinch: null, don: null, shake: 0, hitstop: 0, t: 0 };
 
 function newFighter(def, i) {
-  return { def, i, actor: makeActor(def), x: i ? 2.2 : -2.2, z: 0, face: i ? Math.PI / 2 : -Math.PI / 2,
+  const actor = makeActor(def);
+  if (actor.tagRing) actor.tagRing.material.color.setHex(i === 0 ? 0x38bdf8 : 0xf87171);
+  return { def, i, actor, x: i ? 2.2 : -2.2, z: 0, face: i ? Math.PI / 2 : -Math.PI / 2,
     hp: def.hp, st: 100, rage: 0, state: "idle", t: 0, dur: 0, done: false, guard: false, mx: 0, mz: 0, kx: 0, kz: 0,
     combo: 0, comboT: 0, walk: 0, flash: 0, buf: null, bufT: 0, guardAge: 0, stepDust: 0 };
 }
@@ -1234,9 +1344,10 @@ function facingTo(f, o) {
 function act(f, kind) {
   if (G.phase !== "fight") return false;
   if (G.clinch) {
-    if (f.i === 0 && kind !== "special") {
-      G.clinch.v += 0.075;
-      if (Math.random() < 0.35) popAt(f.x, 2.3, f.z, "BAS!", "");
+    if (kind !== "special") {
+      if (f.i === 0) G.clinch.v += 0.075;
+      else if (G.players === 2) G.clinch.v -= 0.075;
+      if (Math.random() < 0.3) popAt(f.x, 2.3, f.z, "BAS!", "");
     }
     return true;
   }
@@ -1267,7 +1378,7 @@ function act(f, kind) {
     f.face = Math.atan2(-(o.x - f.x), -(o.z - f.z));
     const d = { don: 0.68, spin: 0.98, ruler: 0.88, charge: 0.92, kunde: 0.78 }[f.def.sp];
     set(f, "special", d);
-    banner(f.def.spName + "!", 0.95);
+    banner(f.def.spName, 0.85, "spec");
     audio.special();
     spawnRing(f.x, f.z, 0xfacc15, 0.7, 3.8, 0.45);
     burst(f.x, 1.4, f.z, 0xfef08a, 14);
@@ -1354,7 +1465,7 @@ function startClinch(a, b) {
 function stepClinch(dt) {
   const c = G.clinch; c.t += dt;
   const me = G.f[0], cpu = G.f[1];
-  c.v -= DIFF[G.diff].push * (cpu.def.power / me.def.power) * (0.7 + cpu.st / 330) * dt;
+  if (G.players === 1) c.v -= DIFF[G.diff].push * (cpu.def.power / me.def.power) * (0.7 + cpu.st / 330) * dt;
   c.v = Math.max(0, Math.min(1, c.v));
   if (c.t >= 2.2 || c.v >= 1 || c.v <= 0) {
     const win = c.v >= 0.5 ? me : cpu;
@@ -1478,7 +1589,7 @@ function stepSpecial(f, o, dt) {
     if (f.t < 0.82 && d > minSep * 0.92) {
       f.x += (dx / d) * 6.4 * dt; f.z += (dz / d) * 6.4 * dt;
     }
-    if (Math.random() < 0.35) spawnRing(f.x, f.z, 0xfacc15, 0.8, 2.2, 0.24);
+    f.stepDust += dt; if (f.stepDust >= 0.14) { f.stepDust = 0; spawnRing(f.x, f.z, 0xfacc15, 0.8, 2.2, 0.24); }
     if (!f.done && f.t >= 0.16 && f.t <= 0.88 && d <= reach(f) + 0.85) {
       f.done = true;
       damage(f, o, 26 * p, { special: true, unblockable: false, stun: 0.95, knock: 10 });
@@ -1504,7 +1615,7 @@ function stepSpecial(f, o, dt) {
       if (!f.done && d > minSep * 0.9) {
         f.x -= Math.sin(f.face) * 13.5 * dt; f.z -= Math.cos(f.face) * 13.5 * dt;
       }
-      if (Math.random() < 0.45) spawnRing(f.x, f.z, 0xef4444, 0.4, 1.8, 0.25);
+      f.stepDust += dt; if (f.stepDust >= 0.11) { f.stepDust = 0; spawnRing(f.x, f.z, 0xef4444, 0.4, 1.8, 0.25); }
       if (!f.done && d <= minSep + 0.55) {
         f.done = true;
         damage(f, o, 27 * p, { special: true, stun: 1.0, knock: 13.5 });
@@ -1688,6 +1799,7 @@ function pose(f, dt) {
   a.root.position.set(f.x, f.flash > 0 ? Math.sin(f.flash * 90) * 0.05 : 0, f.z);
   a.root.rotation.y = f.face + spin;
   a.shadow.position.set(f.x, 0.03, f.z);
+  if (a.tagRing) { a.tagRing.visible = (G.mode !== "menu"); a.tagRing.position.set(f.x, 0.045, f.z); }
   if (g.prop) { g.prop.visible = s === "special"; if (s !== "special") g.prop.scale.setScalar(1); }
 }
 
@@ -1732,40 +1844,65 @@ function stepCamera(dt, snap) {
 
 /* ---------- Arayüz ---------- */
 const _projV = new THREE.Vector3();
-function popAt(wx, wy, wz, text, cls) {
+const _popPool = [];
+let _popIdx = 0;
+function _initPopPool() {
   const layer = $("fxLayer");
-  if (!layer || !camera) return;
+  if (!layer || _popPool.length) return;
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElement("div");
+    el.className = "popText";
+    layer.appendChild(el);
+    _popPool.push(el);
+  }
+}
+function popAt(wx, wy, wz, text, cls) {
+  if (!_popPool.length) _initPopPool();
+  if (!_popPool.length || !camera) return;
   _projV.set(wx, wy, wz).project(camera);
   if (_projV.z < -1 || _projV.z > 1) return;
-  const sx = (_projV.x * 0.5 + 0.5) * window.innerWidth;
-  const sy = (-_projV.y * 0.5 + 0.5) * window.innerHeight;
-  const el = document.createElement("div");
+  const sx = Math.round((_projV.x * 0.5 + 0.5) * window.innerWidth);
+  const sy = Math.round((-_projV.y * 0.5 + 0.5) * window.innerHeight);
+  const el = _popPool[_popIdx++ % _popPool.length];
   el.className = "popText" + (cls ? " " + cls : "");
   el.textContent = text;
-  el.style.left = Math.round(sx) + "px";
-  el.style.top = Math.round(sy) + "px";
-  layer.appendChild(el);
-  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 820);
+  el.style.transform = `translate3d(${sx}px,${sy}px,0) translate(-50%,-50%)`;
+  requestAnimationFrame(() => { el.classList.add("run"); });
 }
 let bannerT = 0;
-function banner(text, secs, isGo) {
+function banner(text, secs, mode) {
   const el = $("banner");
   el.textContent = text;
-  el.classList.remove("pop", "go");
-  void el.offsetWidth; // trigger reflow to restart pop animation
-  if (isGo) el.classList.add("go");
-  el.classList.add("pop");
+  el.classList.remove("pop", "go", "spec");
+  if (mode === true || mode === "go") el.classList.add("go");
+  else if (mode === "spec") el.classList.add("spec");
+  requestAnimationFrame(() => { el.classList.add("pop"); });
   bannerT = secs;
 }
 let preview = null;
 function showPreview() {
   removeActor(preview && preview.actor);
-  preview = { actor: makeActor(ROSTER[G.pick]) };
+  const idx = (G.players === 2 && G.editSlot === 1) ? G.pick2 : G.pick;
+  preview = { actor: makeActor(ROSTER[idx]) };
   const r = preview.actor.rig; if (r.prop) r.prop.visible = true;
 }
 function renderMenu() {
-  const d = ROSTER[G.pick];
-  [...$("cards").children].forEach((c, i) => c.classList.toggle("on", i === G.pick));
+  const is2p = G.players === 2;
+  const activeIdx = is2p && G.editSlot === 1 ? G.pick2 : G.pick;
+  const d = ROSTER[activeIdx];
+  [...$("cards").children].forEach((c, i) => {
+    c.classList.toggle("on", !is2p ? i === G.pick : (i === G.pick && i !== G.pick2));
+    c.classList.toggle("on2", is2p && i === G.pick2 && i !== G.pick);
+    c.classList.toggle("onBoth", is2p && i === G.pick && i === G.pick2);
+  });
+  [...$("modes").children].forEach((b) => b.classList.toggle("on", +b.dataset.m === G.players));
+  $("pSlots").classList.toggle("hide", !is2p);
+  $("slotP1").classList.toggle("on", G.editSlot === 0);
+  $("slotP2").classList.toggle("on", G.editSlot === 1);
+  $("slotP1").textContent = "O1: " + ROSTER[G.pick].name.split(" ")[0];
+  $("slotP2").textContent = "O2: " + ROSTER[G.pick2].name.split(" ")[0];
+  $("diffs").classList.toggle("hide", is2p);
+  $("rival").classList.toggle("hide", is2p);
   const bar = (label, v) => `<div class="stat">${label}<i><u style="width:${Math.round(v * 100)}%"></u></i></div>`;
   $("info").innerHTML = bar("Güç", d.power / 1.25) + bar("Hız", d.speed / 5.3) + bar("Can", d.hp / 125) + `<div id="special">Özel: ${d.spName}</div>`;
   $("rival").textContent = "Rakip: " + (G.rival < 0 ? "Rastgele" : ROSTER[G.rival].name);
@@ -1773,7 +1910,11 @@ function renderMenu() {
 ROSTER.forEach((d, i) => {
   const b = document.createElement("button"); b.className = "card";
   b.innerHTML = `<img alt="" src="${portraits[i]}"><b>${d.name}</b>`;
-  b.onclick = () => { audio.unlock(); G.pick = i; showPreview(); renderMenu(); audio.block(); };
+  b.onclick = () => {
+    audio.unlock();
+    if (G.players === 2 && G.editSlot === 1) G.pick2 = i; else G.pick = i;
+    showPreview(); renderMenu(); audio.block();
+  };
   $("cards").appendChild(b);
 });
 
@@ -1781,7 +1922,7 @@ function clearMatch() {
   G.f.forEach((f) => removeActor(f.actor)); G.f = [];
   if (G.don) { scene.remove(G.don.m); G.don = null; }
   G.clinch = null;
-  const fx = $("fxLayer"); if (fx) fx.innerHTML = "";
+  for (let i = 0; i < _popPool.length; i++) { _popPool[i].className = "popText"; _popPool[i].style.transform = "translate(-9999px,-9999px)"; }
 }
 let fans = [];
 function setFans(skip) {
@@ -1796,7 +1937,9 @@ function setFans(skip) {
 let rivalIdx = 1;
 function startMatch(keepRival) {
   audio.unlock();
-  if (!keepRival) {
+  if (G.players === 2) {
+    rivalIdx = G.pick2;
+  } else if (!keepRival) {
     rivalIdx = G.rival;
     if (rivalIdx < 0) do { rivalIdx = Math.floor(Math.random() * ROSTER.length); } while (rivalIdx === G.pick);
   }
@@ -1805,6 +1948,10 @@ function startMatch(keepRival) {
   G.wins = [0, 0]; G.round = 1; G.mode = "match";
   for (const id of ["menu", "result", "pause", "how"]) $(id).classList.add("hide");
   $("hud").classList.remove("hide");
+  const is2p = G.players === 2;
+  $("stick").classList.toggle("hide", is2p);
+  $("pad").classList.toggle("hide", is2p);
+  $("twoPad").classList.toggle("hide", !is2p);
   startRound();
 }
 function startRound() {
@@ -1812,8 +1959,8 @@ function startRound() {
   G.f = [newFighter(ROSTER[G.pick], 0), newFighter(ROSTER[rivalIdx], 1)];
   G.timer = 60; G.phase = "intro"; G.phaseT = 0; G.cdStep = -1; G.hitstop = 0;
   camYaw = window.innerWidth < window.innerHeight ? -0.95 : -0.12;
-  $("s0").querySelector(".name").textContent = G.f[0].def.name + " (sen)";
-  $("s1").querySelector(".name").textContent = G.f[1].def.name;
+  $("s0").querySelector(".name").textContent = G.players === 2 ? ("O1 · " + G.f[0].def.name) : (G.f[0].def.name + " (sen)");
+  $("s1").querySelector(".name").textContent = G.players === 2 ? ("O2 · " + G.f[1].def.name) : G.f[1].def.name;
   resetInput(); G.f.forEach((f) => pose(f, 1)); stepCamera(0.016, true);
 }
 function toMenu() {
@@ -1828,56 +1975,115 @@ function setPaused(p) {
   audio.syncMusic(!p && !document.hidden);
   resetInput();
 }
+const _hud = { init: false, hp: [-1, -1], st: [-1, -1], rg: [-1, -1], w: [-1, -1], clk: -1, cl: null, combo: -1 };
 function updateHud() {
-  G.f.forEach((f, i) => {
-    const el = $("s" + i), u = el.querySelectorAll("u");
-    u[0].style.width = (f.hp / f.def.hp) * 100 + "%"; u[1].style.width = f.st + "%"; u[2].style.width = f.rage + "%";
-    el.querySelector(".pips").textContent = "●".repeat(G.wins[i]) + "○".repeat(Math.max(0, 2 - G.wins[i]));
-  });
-  $("clock").textContent = Math.ceil(G.timer);
-  $("clinch").classList.toggle("hide", !G.clinch);
-  if (G.clinch) $("clinch").querySelector("u").style.width = G.clinch.v * 100 + "%";
-  const ragePct = Math.min(100, Math.max(0, G.f[0].rage));
-  $("bSpec").classList.toggle("ready", ragePct >= 100);
-  const arc = $("specArc");
-  if (arc) arc.style.strokeDashoffset = (232.5 * (1 - ragePct / 100)).toFixed(1);
-  const ch = $("comboHud");
-  if (ch) {
-    const c = G.f[0].combo;
-    if (c >= 2 && G.phase === "fight") {
-      ch.textContent = c + "x KOMBO!";
-      ch.classList.remove("hide");
-    } else ch.classList.add("hide");
+  if (!_hud.init) {
+    _hud.init = true;
+    _hud.s = [0, 1].map((i) => { const el = $("s" + i); return { u: el.querySelectorAll("u"), pips: el.querySelector(".pips") }; });
+    _hud.clk = -1;
+    _hud.clock = $("clock");
+    _hud.clinch = $("clinch");
+    _hud.clBar = _hud.clinch.querySelector("u");
+    _hud.bSpec = $("bSpec");
+    _hud.specArc = $("specArc");
+    _hud.p1Spec = $("p1Spec"); _hud.p1Arc = $("p1Arc");
+    _hud.p2Spec = $("p2Spec"); _hud.p2Arc = $("p2Arc");
+    _hud.comboHud = $("comboHud");
+  }
+  for (let i = 0; i < 2; i++) {
+    const f = G.f[i]; if (!f) continue;
+    const h = Math.round((f.hp / f.def.hp) * 100);
+    const s = Math.round(f.st);
+    const r = Math.round(f.rage);
+    const w = G.wins[i];
+    if (_hud.hp[i] !== h) { _hud.hp[i] = h; _hud.s[i].u[0].style.width = h + "%"; }
+    if (_hud.st[i] !== s) { _hud.st[i] = s; _hud.s[i].u[1].style.width = s + "%"; }
+    if (_hud.rg[i] !== r) {
+      _hud.rg[i] = r; _hud.s[i].u[2].style.width = r + "%";
+      if (i === 0) {
+        _hud.bSpec.classList.toggle("ready", r >= 100);
+        if (_hud.specArc) _hud.specArc.style.strokeDashoffset = (232.5 * (1 - r / 100)).toFixed(1);
+        if (_hud.p1Spec) _hud.p1Spec.classList.toggle("ready", r >= 100);
+        if (_hud.p1Arc) _hud.p1Arc.style.strokeDashoffset = (175.9 * (1 - r / 100)).toFixed(1);
+      } else {
+        if (_hud.p2Spec) _hud.p2Spec.classList.toggle("ready", r >= 100);
+        if (_hud.p2Arc) _hud.p2Arc.style.strokeDashoffset = (175.9 * (1 - r / 100)).toFixed(1);
+      }
+    }
+    if (_hud.w[i] !== w) { _hud.w[i] = w; _hud.s[i].pips.textContent = "●".repeat(w) + "○".repeat(Math.max(0, 2 - w)); }
+  }
+  const cSec = Math.ceil(G.timer);
+  if (_hud.clk !== cSec) { _hud.clk = cSec; _hud.clock.textContent = cSec; }
+  const clOn = !!G.clinch;
+  if (_hud.cl !== clOn) { _hud.cl = clOn; _hud.clinch.classList.toggle("hide", !clOn); }
+  if (clOn) _hud.clBar.style.width = (G.clinch.v * 100).toFixed(1) + "%";
+  const c0 = (G.phase === "fight" && G.f[0].combo >= 2) ? G.f[0].combo : 0;
+  if (_hud.combo !== c0) {
+    _hud.combo = c0;
+    if (c0 >= 2) { _hud.comboHud.textContent = c0 + "x KOMBO!"; _hud.comboHud.classList.remove("hide"); }
+    else _hud.comboHud.classList.add("hide");
   }
 }
 
 /* ---------- Kontroller ---------- */
-const stick = { id: null, x: 0, y: 0 }, keys = new Set();
-let guardHeld = false;
+const stick = { id: null, x: 0, y: 0 };
+const p1Stick = { id: null, x: 0, y: 0 };
+const p2Stick = { id: null, x: 0, y: 0 };
+const keys = new Set();
+let guardHeld = false, p1GuardHeld = false, p2GuardHeld = false;
+
 function resetInput() {
-  stick.id = null; stick.x = stick.y = 0; keys.clear(); guardHeld = false; $("knob").style.transform = "";
-  document.querySelectorAll("#pad .press").forEach((b) => b.classList.remove("press"));
+  stick.id = null; stick.x = stick.y = 0; $("knob").style.transform = "";
+  p1Stick.id = null; p1Stick.x = p1Stick.y = 0; $("p1Knob").style.transform = "";
+  p2Stick.id = null; p2Stick.x = p2Stick.y = 0; $("p2Knob").style.transform = "";
+  keys.clear(); guardHeld = p1GuardHeld = p2GuardHeld = false;
+  document.querySelectorAll(".press").forEach((b) => b.classList.remove("press"));
 }
-function moveStick(e) {
-  const r = $("stick").getBoundingClientRect();
-  let x = (e.clientX - r.left - r.width / 2) / (r.width * 0.36), y = (e.clientY - r.top - r.height / 2) / (r.height * 0.36);
-  const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; }
-  stick.x = n < 0.18 ? 0 : x; stick.y = n < 0.18 ? 0 : y;
-  $("knob").style.transform = `translate(${x * 38}px,${y * 38}px)`;
+function bindStick(wrapId, knobId, state, maxPx) {
+  const wrap = $(wrapId), knob = $(knobId);
+  const move = (e) => {
+    const r = wrap.getBoundingClientRect();
+    let x = (e.clientX - r.left - r.width / 2) / (r.width * 0.36);
+    let y = (e.clientY - r.top - r.height / 2) / (r.height * 0.36);
+    const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; }
+    state.x = n < 0.16 ? 0 : x; state.y = n < 0.16 ? 0 : y;
+    knob.style.transform = `translate3d(${(x * maxPx).toFixed(1)}px,${(y * maxPx).toFixed(1)}px,0)`;
+  };
+  wrap.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); audio.unlock();
+    state.id = e.pointerId;
+    try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+    move(e);
+  });
+  wrap.addEventListener("pointermove", (e) => { if (e.pointerId === state.id) move(e); });
+  const drop = (e) => { if (e.pointerId === state.id) { state.id = null; state.x = state.y = 0; knob.style.transform = ""; } };
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => wrap.addEventListener(n, drop));
 }
-$("stick").addEventListener("pointerdown", (e) => { e.preventDefault(); stick.id = e.pointerId; try { $("stick").setPointerCapture(e.pointerId); } catch (_) {} moveStick(e); });
-$("stick").addEventListener("pointermove", (e) => { if (e.pointerId === stick.id) moveStick(e); });
-const dropStick = (e) => { if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; $("knob").style.transform = ""; } };
-["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => $("stick").addEventListener(n, dropStick));
+bindStick("stick", "knob", stick, 38);
+bindStick("p1Stick", "p1Knob", p1Stick, 26);
+bindStick("p2Stick", "p2Knob", p2Stick, 26);
+
 function bindPad(id, down, up) {
   const b = $(id);
   b.addEventListener("pointerdown", (e) => { e.preventDefault(); audio.unlock(); try { b.setPointerCapture(e.pointerId); } catch (_) {} b.classList.add("press"); if (G.mode === "match") down(); });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => b.addEventListener(n, () => { b.classList.remove("press"); if (up) up(); }));
 }
+// 1P Touch controls
 bindPad("bHit", () => act(G.f[0], "strike"));
 bindPad("bGrab", () => act(G.f[0], "grab"));
 bindPad("bSpec", () => act(G.f[0], "special"));
 bindPad("bGuard", () => { guardHeld = true; }, () => { guardHeld = false; });
+// 2P Smartboard Left = Oyuncu 1
+bindPad("p1Hit", () => act(G.f[0], "strike"));
+bindPad("p1Grab", () => act(G.f[0], "grab"));
+bindPad("p1Spec", () => act(G.f[0], "special"));
+bindPad("p1Guard", () => { p1GuardHeld = true; }, () => { p1GuardHeld = false; });
+// 2P Smartboard Right = Oyuncu 2
+bindPad("p2Hit", () => act(G.f[1], "strike"));
+bindPad("p2Grab", () => act(G.f[1], "grab"));
+bindPad("p2Spec", () => act(G.f[1], "special"));
+bindPad("p2Guard", () => { p2GuardHeld = true; }, () => { p2GuardHeld = false; });
+
 window.addEventListener("keydown", (e) => {
   const c = e.code;
   if (G.mode === "menu") return;
@@ -1886,24 +2092,47 @@ window.addEventListener("keydown", (e) => {
   if (G.mode !== "match") return;
   keys.add(c);
   if (e.repeat) return;
-  if (c === "KeyJ") act(G.f[0], "strike");
-  if (c === "KeyK") act(G.f[0], "grab");
-  if (c === "Space") act(G.f[0], "special");
+  if (G.players === 2) {
+    if (c === "KeyF") act(G.f[0], "strike");
+    if (c === "KeyG") act(G.f[0], "grab");
+    if (c === "KeyE" || c === "ShiftLeft" || c === "Space") act(G.f[0], "special");
+    if (c === "KeyJ") act(G.f[1], "strike");
+    if (c === "KeyK") act(G.f[1], "grab");
+    if (c === "Enter" || c === "ShiftRight" || c === "Numpad0") act(G.f[1], "special");
+  } else {
+    if (c === "KeyJ") act(G.f[0], "strike");
+    if (c === "KeyK") act(G.f[0], "grab");
+    if (c === "Space") act(G.f[0], "special");
+  }
 });
 window.addEventListener("keyup", (e) => keys.delete(e.code));
 window.addEventListener("blur", resetInput);
 document.addEventListener("visibilitychange", () => { if (document.hidden) setPaused(true); });
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 
+function applyMove(f, ix, iy) {
+  const n = Math.hypot(ix, iy); if (n > 1) { ix /= n; iy /= n; }
+  f.mx = ix * Math.cos(camYaw) + iy * Math.sin(camYaw);
+  f.mz = -ix * Math.sin(camYaw) + iy * Math.cos(camYaw);
+}
 function playerInput() {
-  const f = G.f[0], k = (a, b) => keys.has(a) || keys.has(b);
-  let x = stick.x + (k("KeyD", "ArrowRight") ? 1 : 0) - (k("KeyA", "ArrowLeft") ? 1 : 0);
-  let y = stick.y + (k("KeyS", "ArrowDown") ? 1 : 0) - (k("KeyW", "ArrowUp") ? 1 : 0);
-  const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; }
-  /* ekran yönünü dünya yönüne çevir */
-  f.mx = x * Math.cos(camYaw) + y * Math.sin(camYaw);
-  f.mz = -x * Math.sin(camYaw) + y * Math.cos(camYaw);
-  f.guard = (guardHeld || keys.has("KeyL")) && f.state === "idle" && f.st > 4;
+  if (G.players === 2) {
+    const f1 = G.f[0], f2 = G.f[1];
+    applyMove(f1,
+      p1Stick.x + (keys.has("KeyD") ? 1 : 0) - (keys.has("KeyA") ? 1 : 0),
+      p1Stick.y + (keys.has("KeyS") ? 1 : 0) - (keys.has("KeyW") ? 1 : 0));
+    f1.guard = (p1GuardHeld || keys.has("KeyH")) && f1.state === "idle" && f1.st > 4;
+    applyMove(f2,
+      p2Stick.x + (keys.has("ArrowRight") ? 1 : 0) - (keys.has("ArrowLeft") ? 1 : 0),
+      p2Stick.y + (keys.has("ArrowDown") ? 1 : 0) - (keys.has("ArrowUp") ? 1 : 0));
+    f2.guard = (p2GuardHeld || keys.has("KeyL")) && f2.state === "idle" && f2.st > 4;
+  } else {
+    const f = G.f[0], k = (a, b) => keys.has(a) || keys.has(b);
+    applyMove(f,
+      stick.x + (k("KeyD", "ArrowRight") ? 1 : 0) - (k("KeyA", "ArrowLeft") ? 1 : 0),
+      stick.y + (k("KeyS", "ArrowDown") ? 1 : 0) - (k("KeyW", "ArrowUp") ? 1 : 0));
+    f.guard = (guardHeld || keys.has("KeyL")) && f.state === "idle" && f.st > 4;
+  }
 }
 
 $("start").onclick = () => startMatch(false);
@@ -1923,6 +2152,9 @@ $("howBtn").onclick = () => $("how").classList.remove("hide");
 $("howClose").onclick = () => $("how").classList.add("hide");
 $("rival").onclick = () => { do { G.rival = G.rival >= ROSTER.length - 1 ? -1 : G.rival + 1; } while (G.rival === G.pick); renderMenu(); };
 [...$("diffs").children].forEach((b) => (b.onclick = () => { G.diff = +b.dataset.d; [...$("diffs").children].forEach((o) => o.classList.toggle("on", o === b)); }));
+[...$("modes").children].forEach((b) => (b.onclick = () => { audio.unlock(); G.players = +b.dataset.m; G.editSlot = 0; showPreview(); renderMenu(); audio.block(); }));
+$("slotP1").onclick = () => { audio.unlock(); G.editSlot = 0; showPreview(); renderMenu(); audio.block(); };
+$("slotP2").onclick = () => { audio.unlock(); G.editSlot = 1; showPreview(); renderMenu(); audio.block(); };
 
 function resolveFighterCollision() {
   if (G.f.length < 2) return;
@@ -1997,11 +2229,11 @@ function step(dt) {
       if (G.cdStep < 0) { G.cdStep = 0; banner("3", 0.68); audio.count(440); }
       else if (G.cdStep === 0 && G.phaseT >= 0.72) { G.cdStep = 1; banner("2", 0.68); audio.count(523); }
       else if (G.cdStep === 1 && G.phaseT >= 1.44) { G.cdStep = 2; banner("1", 0.68); audio.count(659); }
-      else if (G.cdStep === 2 && G.phaseT >= 2.16) { G.cdStep = 3; banner("HAYDA!", 0.78, true); audio.hayda(); }
-      if (G.phaseT >= 2.38) G.phase = "fight";
+      else if (G.cdStep === 2 && G.phaseT >= 2.02) { G.cdStep = 3; banner("HAYDA!", 0.78, true); audio.hayda(); }
+      if (G.phaseT >= 2.28) G.phase = "fight";
       G.f[0].mx = G.f[0].mz = G.f[1].mx = G.f[1].mz = 0;
     } else if (G.phase === "fight") {
-      playerInput(); stepAI(dt);
+      playerInput(); if (G.players === 1) stepAI(dt);
       if (G.clinch) stepClinch(dt); else G.timer = Math.max(0, G.timer - dt);
       if (G.timer <= 0 && !G.f.some((f) => f.state === "thrown")) {
         const a = G.f[0].hp / G.f[0].def.hp, b = G.f[1].hp / G.f[1].def.hp;
@@ -2018,7 +2250,7 @@ function step(dt) {
       if (G.wins[0] >= 2 || G.wins[1] >= 2) {
         G.phase = "done";
         const won = G.wins[0] >= 2;
-        $("resTitle").textContent = won ? "Başpehlivan sensin!" : "Bu sefer olmadı";
+        $("resTitle").textContent = G.players === 2 ? (won ? "Oyuncu 1 Kazandı!" : "Oyuncu 2 Kazandı!") : (won ? "Başpehlivan sensin!" : "Bu sefer olmadı");
         $("resText").textContent = G.f[won ? 0 : 1].def.name + " güreşi " + Math.max(...G.wins) + "-" + Math.min(...G.wins) + " aldı.";
         $("result").classList.remove("hide");
       } else { G.round++; startRound(); }
@@ -2048,7 +2280,7 @@ function loop(now) {
   renderer.render(scene, camera);
 }
 function resize() {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(_getSafeDpr());
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   resetInput();
 }
