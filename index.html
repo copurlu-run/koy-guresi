@@ -20,12 +20,50 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ghost{width:100%;padding:11px;border-radius:14px;font-weight:700}
 
 #menu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
- padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#title{display:flex;justify-content:center;align-items:center;text-align:center;min-height:56px}
-#logoImg{display:block;max-width:min(320px,82vw);max-height:clamp(74px,17vw,128px);width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(18,15,13,.85))}
+ padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#title{display:flex;justify-content:center;align-items:center;text-align:center;min-height:54px;margin-top:2px}
+#logoImg{display:block;max-width:min(300px,78vw);max-height:clamp(68px,15vw,116px);width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 5px 10px rgba(0,0,0,.45))}
 #logoFallback{font-weight:900;font-size:clamp(30px,10vw,56px);line-height:1;-webkit-text-stroke:6px var(--line);paint-order:stroke fill;text-shadow:0 6px 0 var(--line)}
 #logoFallback span{color:var(--gold)}
-#sheet{pointer-events:auto;width:100%;max-width:430px;margin:0 auto;background:rgba(30,26,22,.93);border:2px solid var(--line);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:66%;touch-action:pan-y}
+
+/* Minimal floating vitrin strip (no bulky black box covering the 3D character!) */
+#sheet{pointer-events:auto;width:100%;max-width:430px;margin:0 auto;background:transparent;border:none;padding:0;display:flex;flex-direction:column;gap:8px;overflow:visible;max-height:none}
+#navArrows{position:fixed;left:0;right:0;top:46%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 max(8px,env(safe-area-inset-left));pointer-events:none;z-index:2}
+#navArrows button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:rgba(20,17,14,.55);backdrop-filter:blur(6px);border:2px solid rgba(252,245,229,.35);color:var(--cream);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .1s}
+#navArrows button:active{transform:scale(.9)}
+#heroPill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(24,20,16,.72);backdrop-filter:blur(10px);border:1.5px solid rgba(252,245,229,.22);border-radius:18px;padding:8px 12px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.32)}
+#heroMeta{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1}
+#heroName{font-size:18px;font-weight:900;line-height:1.1;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#heroSpec{font-size:11px;font-weight:800;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#heroStats{display:flex;gap:8px;font-size:10px;font-weight:800;color:var(--dim)}
+#heroStats b{color:#4ade80}
+#vitrinBtn{flex:none;background:rgba(252,245,229,.14);border:1.5px solid rgba(252,245,229,.3);color:var(--cream);border-radius:12px;padding:7px 11px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px}
+.miniBarRow{display:flex;gap:6px;align-items:center}
+.miniBarRow button{flex:1;min-width:0;border-radius:12px;padding:8px 6px;font-size:12px;font-weight:800;background:rgba(24,20,16,.74);backdrop-filter:blur(8px);border:1.5px solid rgba(252,245,229,.18);touch-action:manipulation}
+.miniBarRow button.on{background:var(--green);color:#0b1f13;border-color:#120f0d}
+.miniBarRow button.mOn{background:var(--blue);color:#082f49;border-color:#120f0d}
+#howBtn{flex:0 0 42px!important;height:36px;padding:0!important;display:flex;align-items:center;justify-content:center}
+#start{border-radius:16px;padding:13px;font-size:18px;box-shadow:0 5px 0 #92400e,0 10px 24px rgba(0,0,0,.35)}
+
+/* Separate swipeable Character Vitrin Screen */
+#rosterModal{position:absolute;inset:0;background:rgba(14,11,9,.86);backdrop-filter:blur(10px);z-index:20;display:flex;flex-direction:column;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom))}
+#rosterHead{display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+#rosterHead h2{font-size:22px;font-weight:900;color:var(--cream)}
+#rosterClose{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+#cards{display:flex;flex-direction:row;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 28px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch}
+#cards::-webkit-scrollbar{display:none}
+#cards .card{flex:0 0 min(240px,72vw);scroll-snap-align:center;background:rgba(36,30,25,.92);border:2.5px solid rgba(252,245,229,.18);border-radius:24px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:transform .16s,border-color .16s}
+#cards .card img{width:100%;max-width:136px;aspect-ratio:1;border-radius:18px;border:2px solid rgba(252,245,229,.18)}
+#cards .card b{font-size:17px;font-weight:900;color:var(--cream)}
+#cards .card .cSpec{font-size:11px;font-weight:800;color:var(--gold)}
+#cards .card .cStats{width:100%;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--dim)}
+#cards .card.on{background:rgba(56,189,248,.18);border-color:#38bdf8;transform:scale(1.03)}
+#cards .card.on2{background:rgba(248,113,113,.18);border-color:#f87171;transform:scale(1.03)}
+#cards .card.onBoth{background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(248,113,113,.2));border-color:#fde047;transform:scale(1.03)}
+#rosterDots{display:flex;justify-content:center;gap:7px;padding:0 16px}
+#rosterDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .18s}
+#rosterDots i.on{width:22px;border-radius:99px;background:var(--gold)}
+#rosterPickWrap{padding:0 18px;max-width:360px;width:100%;margin:0 auto}
 #cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .card{border-radius:14px;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;min-width:0;touch-action:manipulation}
 .card img{width:100%;max-width:64px;aspect-ratio:1;border-radius:10px}
@@ -60,11 +98,11 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #tools button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 #tools button svg{width:20px;height:20px;display:block}
 #fps{font-size:9px;font-weight:900;line-height:1;letter-spacing:.3px;font-variant-numeric:tabular-nums;color:#4ade80;background:rgba(18,15,13,.84);border:1px solid rgba(252,245,229,.22);border-radius:6px;padding:2px 5px;min-width:42px;text-align:center;text-shadow:0 1px 0 #000}
-#banner{position:absolute;left:0;right:0;top:21%;text-align:center;font-weight:900;font-size:clamp(34px,9vw,68px);background:transparent!important;border:none!important;box-shadow:none!important;color:var(--gold);padding:0 12px;pointer-events:none;transform-origin:center;text-shadow:0 5px 14px rgba(0,0,0,.78),0 2px 0 #120f0d;letter-spacing:.5px}
-#banner.pop{animation:bannerPop .36s cubic-bezier(.18,1.4,.35,1) forwards}
-#banner.go{color:#4ade80;font-size:clamp(40px,11vw,78px)}
-#banner.spec{top:16%;font-size:clamp(20px,4.2vw,32px);color:#fef08a;text-shadow:0 3px 10px rgba(0,0,0,.85),0 1px 0 #120f0d;letter-spacing:.8px;background:none!important;border:none!important;box-shadow:none!important}
-@keyframes bannerPop{0%{transform:scale(.62);opacity:0}65%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+#banner{position:absolute;left:0;right:0;top:40%;text-align:center;font-weight:900;font-size:clamp(60px,18vw,124px);line-height:1;background:none!important;border:none!important;box-shadow:none!important;outline:none!important;color:var(--gold);padding:0 12px;pointer-events:none;transform-origin:center;text-shadow:0 8px 24px rgba(0,0,0,.65),0 4px 0 #120f0d}
+#banner.pop{animation:bannerPop .38s cubic-bezier(.18,1.4,.35,1) forwards}
+#banner.go{color:#4ade80;font-size:clamp(54px,16vw,108px)}
+#banner.spec{top:15%;font-size:clamp(18px,3.6vw,26px);color:#fef08a;text-shadow:0 2px 8px rgba(0,0,0,.85);letter-spacing:.6px;background:none!important;border:none!important;box-shadow:none!important}
+@keyframes bannerPop{0%{transform:translateY(-50%) scale(.5);opacity:0}62%{transform:translateY(-50%) scale(1.1);opacity:1}100%{transform:translateY(-50%) scale(1);opacity:1}}
 #clinch{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(320px,80%);text-align:center;font-weight:900;text-shadow:0 2px 0 var(--line)}
 #clinch .meter{height:22px;border:3px solid var(--line);border-radius:12px;background:var(--red);overflow:hidden;margin-top:6px}
 #clinch .meter u{display:block;height:100%;background:var(--green)}
@@ -114,21 +152,12 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--ink)}
 
 @media (orientation:landscape) and (max-height:600px){
- #menu{flex-direction:row;align-items:stretch}
- #title{align-self:flex-start;flex:1}
- #logoImg{max-height:clamp(60px,24vh,110px)}
- #logoFallback{font-size:clamp(26px,5vw,44px)}
- #sheet{max-height:100%;width:min(360px,50%);margin:0}
- .card img{max-width:38px}
- #sheet{gap:5px;padding:8px}.row button{padding:5px 4px}.big{padding:9px}#info{gap:1px}
+ #logoImg{max-height:clamp(54px,18vh,92px)}
+ #navArrows{top:42%}
+ #sheet{max-width:440px;gap:6px}
  #stick{width:112px;height:112px}#knob{left:28px;top:28px}
- #banner{top:30%;font-size:44px}
-}
-/* kısa dikey telefonlar: başlat düğmesi hep görünsün */
-@media (orientation:portrait) and (max-height:720px){
- #sheet{max-height:72%;gap:5px;padding:8px}
- .card img{max-width:40px}.card b{font-size:10px}
- #info{gap:1px}.row button{padding:5px 4px}.big{padding:10px}
+ #banner{top:42%}
+ #banner.spec{top:16%}
 }
 #start{position:sticky;bottom:0;flex:none}
 @media (prefers-reduced-motion:reduce){#bSpec.ready{animation:none}}
@@ -182,16 +211,36 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <body>
 <div id="game"></div>
 <div id="menu">
-  <div id="title"><img id="logoImg" src="logo.png" alt="Köy Güreşi" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')"><h1 id="logoFallback" class="hide">KÖY <span>GÜREŞİ</span></h1></div>
+  <div id="title"><img id="logoImg" src="logo.png" alt="Köy Güreşi" crossorigin="anonymous" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')"><h1 id="logoFallback" class="hide">KÖY <span>GÜREŞİ</span></h1></div>
+  <div id="navArrows">
+    <button id="prevChar" aria-label="Önceki karakter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="nextChar" aria-label="Sonraki karakter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
   <div id="sheet">
-    <div id="cards"></div>
-    <div id="info"></div>
-    <div class="modeRow" id="modes" aria-label="Oyun Modu"><button data-m="1" class="on">1 Kişi</button><button data-m="2">2 Kişi (Yan Yana)</button></div>
-    <div class="pSlots hide" id="pSlots"><button class="p1 on" id="slotP1">Oyuncu 1 (Sol)</button><button class="p2" id="slotP2">Oyuncu 2 (Sağ)</button></div>
-    <div class="row" id="diffs" aria-label="Zorluk"><button data-d="0">Kolay</button><button data-d="1" class="on">Orta</button><button data-d="2">Zor</button></div>
-    <div class="row"><button id="rival">Rakip: Rastgele</button><button id="howBtn">Nasıl oynanır?</button></div>
+    <div id="heroPill">
+      <div id="heroMeta">
+        <div id="heroName">Genç Yiğit</div>
+        <div id="heroSpec">Gri Don Fırlatma</div>
+        <div id="heroStats"></div>
+      </div>
+      <button id="vitrinBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7" height="16" rx="2" stroke="currentColor" stroke-width="2.2"/><rect x="14" y="4" width="7" height="16" rx="2" stroke="currentColor" stroke-width="2.2"/></svg>Vitrin</button>
+    </div>
+    <div class="pSlots hide" id="pSlots"><button class="p1 on" id="slotP1">O1: Genç</button><button class="p2" id="slotP2">O2: Okullu</button></div>
+    <div class="miniBarRow" id="modes" aria-label="Oyun Modu">
+      <button data-m="1" class="mOn">1 Kişi</button>
+      <button data-m="2">2 Kişi</button>
+      <button id="rival" type="button">Rakip: Rastgele</button>
+      <button id="howBtn" type="button" aria-label="Nasıl oynanır"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2.2"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.2-2.4 3.8M12 17.2v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="miniBarRow" id="diffs" aria-label="Zorluk"><button data-d="0">Kolay</button><button data-d="1" class="on">Orta</button><button data-d="2">Zor</button></div>
     <button class="big" id="start">GÜREŞE BAŞLA</button>
   </div>
+</div>
+<div id="rosterModal" class="hide">
+  <div id="rosterHead"><h2 id="rosterTitle">Karakter Vitrini</h2><button id="rosterClose" aria-label="Kapat">✕</button></div>
+  <div id="cards"></div>
+  <div id="rosterDots"></div>
+  <div id="rosterPickWrap"><button class="big" id="rosterDone">SEÇ VE DÖN</button></div>
 </div>
 <div id="hud" class="hide">
   <div id="top">
@@ -1198,61 +1247,71 @@ const cat = (function () {
 /* ---------- Ses (tamamen sentez, dosya yok) ---------- */
 const audio = (function () {
   let ac = null, master = null, muted = false, beat = 0, next = 0, noiseBuf = null;
-  let temaReady = false, temaFailed = false, haydaFailed = false, haydaBuf = null, haydaLoading = false, haydaPrimed = false;
-  const tema = new Audio("tema.mp3");
-  tema.loop = true; tema.volume = 0.28; tema.preload = "auto";
-  tema.addEventListener("canplaythrough", () => { temaReady = true; });
-  tema.addEventListener("error", () => { temaFailed = true; temaReady = false; });
-  const haydaSnd = new Audio("hayda.mp3");
-  haydaSnd.volume = 0.95; haydaSnd.preload = "auto";
-  haydaSnd.addEventListener("error", () => { haydaFailed = true; });
+  let temaBuf = null, temaSrc = null, temaGain = null, temaLoading = false, temaFailed = false;
+  let haydaBuf = null, haydaLoading = false, haydaFailed = false;
+  // Clear Chrome MediaSession so no lockscreen/notification MP3 controller ever pops up
+  try {
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = null;
+      ["play","pause","stop","seekbackward","seekforward","previoustrack","nexttrack"].forEach((a) => {
+        try { navigator.mediaSession.setActionHandler(a, null); } catch (_) {}
+      });
+    }
+  } catch (_) {}
 
-  function preloadHaydaBuffer() {
-    if (!ac || haydaBuf || haydaLoading || haydaFailed) return;
-    haydaLoading = true;
-    try {
-      fetch("hayda.mp3")
-        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
-        .then((ab) => ac.decodeAudioData(ab))
-        .then((buf) => { haydaBuf = buf; })
-        .catch(() => {});
-    } catch (_) {}
+  function preloadAudioBuffers() {
+    if (!ac) return;
+    if (!haydaBuf && !haydaLoading && !haydaFailed) {
+      haydaLoading = true;
+      try {
+        fetch("hayda.mp3")
+          .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+          .then((ab) => ac.decodeAudioData(ab))
+          .then((buf) => { haydaBuf = buf; })
+          .catch(() => { haydaFailed = true; });
+      } catch (_) { haydaFailed = true; }
+    }
+    if (!temaBuf && !temaLoading && !temaFailed) {
+      temaLoading = true;
+      try {
+        fetch("tema.mp3")
+          .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+          .then((ab) => ac.decodeAudioData(ab))
+          .then((buf) => { temaBuf = buf; syncTema(!muted && G.mode !== "paused" && !document.hidden); })
+          .catch(() => { temaFailed = true; });
+      } catch (_) { temaFailed = true; }
+    }
   }
 
+  // Pure Web Audio API looping music -> ZERO Android Chrome MP3 notification bar!
   function syncTema(shouldPlay) {
-    if (temaFailed) return;
-    tema.muted = muted;
+    if (!ac || !temaBuf) return;
     if (shouldPlay && !muted) {
-      if (tema.paused) {
-        const p = tema.play();
-        if (p && p.catch) p.catch(() => {});
+      if (!temaSrc) {
+        const s = ac.createBufferSource();
+        s.buffer = temaBuf; s.loop = true;
+        const g = ac.createGain(); g.gain.value = 0.24;
+        s.connect(g); g.connect(master);
+        s.start(0);
+        temaSrc = s; temaGain = g;
+      } else if (temaGain) {
+        temaGain.gain.setTargetAtTime(0.24, ac.currentTime, 0.08);
       }
-    } else if (!tema.paused) {
-      tema.pause();
+    } else if (temaSrc && temaGain) {
+      temaGain.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08);
     }
   }
 
   function unlock() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!ac && AC) {
-      ac = new AC(); master = ac.createGain(); master.gain.value = muted ? 0 : 0.6; master.connect(ac.destination);
+      ac = new AC(); master = ac.createGain(); master.gain.value = muted ? 0 : 0.65; master.connect(ac.destination);
       noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (ac && ac.state === "suspended") ac.resume();
-    preloadHaydaBuffer();
-    if (!haydaPrimed && !haydaFailed) {
-      haydaPrimed = true;
-      try {
-        haydaSnd.muted = true;
-        const hp = haydaSnd.play();
-        if (hp && hp.then) hp.then(() => { haydaSnd.pause(); haydaSnd.currentTime = 0; haydaSnd.muted = false; }).catch(() => { haydaSnd.muted = false; });
-      } catch (_) { haydaSnd.muted = false; }
-    }
-    if (!temaFailed && !muted) {
-      const p = tema.play();
-      if (p && p.catch) p.catch(() => {});
-    }
+    preloadAudioBuffers();
+    syncTema(!muted && G.mode !== "paused" && !document.hidden);
   }
   function tone(freq, to, dur, vol, type, when) {
     if (!ac) return; const t = when || ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
@@ -1279,30 +1338,35 @@ const audio = (function () {
     count(f) { tone(f, f * 0.94, 0.14, 0.28, "triangle"); },
     hayda() {
       if (muted) return;
-      // Zero-latency Web Audio buffer playback!
       if (ac && haydaBuf) {
-        const s = ac.createBufferSource(), g = ac.createGain();
-        s.buffer = haydaBuf; g.gain.value = 1.05;
-        s.connect(g); g.connect(master); s.start(ac.currentTime);
+        const now = ac.currentTime;
+        const dur = haydaBuf.duration;
+        const s = ac.createBufferSource();
+        s.buffer = haydaBuf;
+        const g = ac.createGain();
+        // Smooth fade-out at the very tail so it never cuts off harshly
+        const fadeLen = Math.min(0.28, dur * 0.28);
+        g.gain.setValueAtTime(1.0, now);
+        g.gain.setValueAtTime(1.0, Math.max(now, now + dur - fadeLen));
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur + 0.02);
+        s.connect(g);
+        g.connect(master);
+        // Subtle warm outdoor village echo tail
+        const dly = ac.createDelay(0.4); dly.delayTime.value = 0.15;
+        const flt = ac.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.value = 1750;
+        const eg = ac.createGain(); eg.gain.value = 0.26;
+        const fb = ac.createGain(); fb.gain.value = 0.22;
+        g.connect(dly); dly.connect(flt); flt.connect(eg); eg.connect(master);
+        flt.connect(fb); fb.connect(dly);
+        s.start(now);
         return;
-      }
-      if (!haydaFailed) {
-        try {
-          haydaSnd.muted = false;
-          haydaSnd.currentTime = 0;
-          const p = haydaSnd.play();
-          if (p && p.catch) p.catch(() => {
-            tone(120, 48, 0.32, 0.75, "sine"); tone(880, 870, 0.65, 0.36, "triangle"); tone(1320, 1310, 0.55, 0.22, "triangle");
-          });
-          return;
-        } catch (_) {}
       }
       tone(120, 48, 0.32, 0.75, "sine"); tone(880, 870, 0.65, 0.36, "triangle"); tone(1320, 1310, 0.55, 0.22, "triangle"); noise(2200, 0.12, 0.24);
     },
     special() { tone(260, 740, 0.26, 0.35, "sawtooth"); tone(520, 980, 0.32, 0.22, "triangle"); },
     meow() { tone(520, 900, 0.2, 0.2, "sawtooth"); if (ac) tone(900, 420, 0.3, 0.18, "sawtooth", ac.currentTime + 0.2); },
     davul(active) { /* tema.mp3 çalmıyorsa yedek 9/8 köy havası */
-      if (temaReady && !tema.paused) { next = 0; return; }
+      if (temaBuf && temaSrc) { next = 0; return; }
       if (!ac || !active) { next = 0; return; }
       if (next < ac.currentTime) next = ac.currentTime + 0.05;
       while (next < ac.currentTime + 0.15) {
@@ -1811,11 +1875,10 @@ function stepCamera(dt, snap) {
   const want = new THREE.Vector3(), aim = new THREE.Vector3();
   let offX = 0, offY = 0;
   if (G.mode === "menu") {
-    const sheet = $("sheet").getBoundingClientRect(), side = sheet.left > w * 0.3;
-    if (side) offX = (w - sheet.left) / 2; else offY = Math.max(0, (h - sheet.top) / 2 - 10);
-    const free = side ? 1 : Math.max(0.28, (sheet.top - 70) / h);
-    const d = Math.max(side ? 6.8 : 8, (side ? 3.6 : 3.9) / (2 * Math.tan(0.436) * free));
-    want.set(1.2, 2.7, -d); aim.set(0, side ? 1.5 : 1.75, 0); camYaw = Math.PI;
+    want.set(0.9, 2.55, -7.8);
+    aim.set(0, 1.45, 0);
+    offY = Math.round(h * 0.04);
+    camYaw = Math.PI;
   } else {
     const a = G.f[0], b = G.f[1];
     const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, sep = dist(a, b);
@@ -1886,16 +1949,27 @@ function showPreview() {
   preview = { actor: makeActor(ROSTER[idx]) };
   const r = preview.actor.rig; if (r.prop) r.prop.visible = true;
 }
+function activeMenuSlotIdx() { return (G.players === 2 && G.editSlot === 1) ? G.pick2 : G.pick; }
+function setMenuChar(i) {
+  const n = ROSTER.length;
+  const idx = ((i % n) + n) % n;
+  if (G.players === 2 && G.editSlot === 1) G.pick2 = idx; else G.pick = idx;
+  showPreview(); renderMenu();
+}
 function renderMenu() {
   const is2p = G.players === 2;
-  const activeIdx = is2p && G.editSlot === 1 ? G.pick2 : G.pick;
+  const activeIdx = activeMenuSlotIdx();
   const d = ROSTER[activeIdx];
+  $("heroName").textContent = d.name;
+  $("heroSpec").textContent = "Özel: " + d.spName;
+  $("heroStats").innerHTML = `<span>Güç <b>${Math.round(d.power * 100)}</b></span><span>Hız <b>${Math.round(d.speed * 20)}</b></span><span>Can <b>${d.hp}</b></span>`;
   [...$("cards").children].forEach((c, i) => {
     c.classList.toggle("on", !is2p ? i === G.pick : (i === G.pick && i !== G.pick2));
     c.classList.toggle("on2", is2p && i === G.pick2 && i !== G.pick);
     c.classList.toggle("onBoth", is2p && i === G.pick && i === G.pick2);
   });
-  [...$("modes").children].forEach((b) => b.classList.toggle("on", +b.dataset.m === G.players));
+  [...$("rosterDots").children].forEach((dot, i) => dot.classList.toggle("on", i === activeIdx));
+  [...$("modes").querySelectorAll("button[data-m]")].forEach((b) => b.classList.toggle("mOn", +b.dataset.m === G.players));
   $("pSlots").classList.toggle("hide", !is2p);
   $("slotP1").classList.toggle("on", G.editSlot === 0);
   $("slotP2").classList.toggle("on", G.editSlot === 1);
@@ -1903,20 +1977,79 @@ function renderMenu() {
   $("slotP2").textContent = "O2: " + ROSTER[G.pick2].name.split(" ")[0];
   $("diffs").classList.toggle("hide", is2p);
   $("rival").classList.toggle("hide", is2p);
-  const bar = (label, v) => `<div class="stat">${label}<i><u style="width:${Math.round(v * 100)}%"></u></i></div>`;
-  $("info").innerHTML = bar("Güç", d.power / 1.25) + bar("Hız", d.speed / 5.3) + bar("Can", d.hp / 125) + `<div id="special">Özel: ${d.spName}</div>`;
-  $("rival").textContent = "Rakip: " + (G.rival < 0 ? "Rastgele" : ROSTER[G.rival].name);
+  $("rosterTitle").textContent = is2p ? (G.editSlot === 1 ? "Oyuncu 2 Seç" : "Oyuncu 1 Seç") : "Karakter Vitrini";
+  $("rival").textContent = "Rakip: " + (G.rival < 0 ? "Rastgele" : ROSTER[G.rival].name.split(" ")[0]);
 }
+const barHtml = (label, v) => `<div class="stat">${label}<i><u style="width:${Math.round(v * 100)}%"></u></i></div>`;
 ROSTER.forEach((d, i) => {
   const b = document.createElement("button"); b.className = "card";
-  b.innerHTML = `<img alt="" src="${portraits[i]}"><b>${d.name}</b>`;
-  b.onclick = () => {
-    audio.unlock();
-    if (G.players === 2 && G.editSlot === 1) G.pick2 = i; else G.pick = i;
-    showPreview(); renderMenu(); audio.block();
-  };
+  b.innerHTML = `<img alt="" src="${portraits[i]}"><b>${d.name}</b><div class="cSpec">${d.spName}</div><div class="cStats">${barHtml("Güç", d.power / 1.25)}${barHtml("Hız", d.speed / 5.3)}${barHtml("Can", d.hp / 125)}</div>`;
+  b.onclick = () => { audio.unlock(); setMenuChar(i); audio.block(); };
   $("cards").appendChild(b);
+  const dot = document.createElement("i");
+  $("rosterDots").appendChild(dot);
 });
+function openVitrin() {
+  audio.unlock();
+  $("rosterModal").classList.remove("hide");
+  const idx = activeMenuSlotIdx();
+  const card = $("cards").children[idx];
+  if (card) card.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+}
+$("vitrinBtn").onclick = openVitrin;
+$("heroPill").onclick = (e) => { if (e.target.closest("#vitrinBtn")) return; openVitrin(); };
+$("rosterClose").onclick = () => $("rosterModal").classList.add("hide");
+$("rosterDone").onclick = () => $("rosterModal").classList.add("hide");
+$("prevChar").onclick = () => { audio.unlock(); setMenuChar(activeMenuSlotIdx() - 1); audio.block(); };
+$("nextChar").onclick = () => { audio.unlock(); setMenuChar(activeMenuSlotIdx() + 1); audio.block(); };
+// Sync active dot while swiping carousel
+$("cards").addEventListener("scroll", () => {
+  const wrap = $("cards"), mid = wrap.scrollLeft + wrap.clientWidth / 2;
+  let best = 0, bestD = 1e9;
+  for (let i = 0; i < wrap.children.length; i++) {
+    const c = wrap.children[i], cm = c.offsetLeft + c.offsetWidth / 2, d = Math.abs(cm - mid);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  [...$("rosterDots").children].forEach((dot, i) => dot.classList.toggle("on", i === best));
+}, { passive: true });
+// Automatic outer black-background remover for logo.png (preserves inner dark outlines!)
+(function stripLogoBlackBg() {
+  const img = $("logoImg");
+  if (!img) return;
+  const process = () => {
+    try {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return;
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0);
+      const id = ctx.getImageData(0, 0, w, h), d = id.data;
+      const isDark = (i) => d[i + 3] > 20 && d[i] < 36 && d[i + 1] < 36 && d[i + 2] < 36;
+      const seen = new Uint8Array(w * h), q = [];
+      const push = (x, y) => {
+        if (x < 0 || y < 0 || x >= w || y >= h) return;
+        const p = y * w + x;
+        if (seen[p]) return;
+        if (isDark(p * 4)) { seen[p] = 1; q.push(p); }
+      };
+      for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+      for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+      let head = 0;
+      while (head < q.length) {
+        const p = q[head++], px = p % w, py = (p / w) | 0;
+        d[p * 4 + 3] = 0;
+        push(px + 1, py); push(px - 1, py); push(px, py + 1); push(px, py - 1);
+      }
+      ctx.putImageData(id, 0, 0);
+      img.onload = null;
+      img.src = c.toDataURL("image/png");
+    } catch (_) {
+      // Cross-origin fallback: screen blend softens pure black background gracefully
+      img.style.mixBlendMode = "lighten";
+    }
+  };
+  if (img.complete && img.naturalWidth) process();
+  else img.addEventListener("load", process, { once: true });
+})();
 
 function clearMatch() {
   G.f.forEach((f) => removeActor(f.actor)); G.f = [];
@@ -2152,7 +2285,7 @@ $("howBtn").onclick = () => $("how").classList.remove("hide");
 $("howClose").onclick = () => $("how").classList.add("hide");
 $("rival").onclick = () => { do { G.rival = G.rival >= ROSTER.length - 1 ? -1 : G.rival + 1; } while (G.rival === G.pick); renderMenu(); };
 [...$("diffs").children].forEach((b) => (b.onclick = () => { G.diff = +b.dataset.d; [...$("diffs").children].forEach((o) => o.classList.toggle("on", o === b)); }));
-[...$("modes").children].forEach((b) => (b.onclick = () => { audio.unlock(); G.players = +b.dataset.m; G.editSlot = 0; showPreview(); renderMenu(); audio.block(); }));
+[...$("modes").querySelectorAll("button[data-m]")].forEach((b) => (b.onclick = () => { audio.unlock(); G.players = +b.dataset.m; G.editSlot = 0; showPreview(); renderMenu(); audio.block(); }));
 $("slotP1").onclick = () => { audio.unlock(); G.editSlot = 0; showPreview(); renderMenu(); audio.block(); };
 $("slotP2").onclick = () => { audio.unlock(); G.editSlot = 1; showPreview(); renderMenu(); audio.block(); };
 
